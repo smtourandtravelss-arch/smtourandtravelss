@@ -126,7 +126,12 @@ class SiteController extends Controller
             ->where('slug', '!=', 'thank-you')->orderByRaw("slug = 'home' desc")->orderBy('title')->get();
         foreach ($pages as $p) {
             $loc = $p->slug === 'home' ? $base.'/' : $base.'/'.$p->slug;
-            if ($p->canonical_url && $p->canonical_url !== $loc) {
+            $canon = trim((string) $p->canonical_url);
+            if ($canon !== '' && str_starts_with($canon, '/')) {
+                $canon = $base.'/'.ltrim(preg_replace('~[?#].*$~', '', $canon), '/');
+            }
+            $same = fn (string $u) => strtolower(rtrim(preg_replace('~^https?://(www\.)?~i', '', $u), '/'));
+            if ($canon !== '' && $same($canon) !== $same($loc)) {
                 continue; // canonical points elsewhere
             }
             $xml .= '  <url><loc>'.htmlspecialchars($loc, ENT_XML1).'</loc><lastmod>'.$p->updated_at?->format('Y-m-d').'</lastmod><priority>'.($p->slug === 'home' ? '1.0' : '0.8').'</priority></url>'."\n";

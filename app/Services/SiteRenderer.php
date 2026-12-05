@@ -61,6 +61,7 @@ class SiteRenderer
             $content['post_date_iso'] = $date ? $date->toIso8601String() : '';
             $content['post_modified_iso'] = $page->updated_at ? $page->updated_at->toIso8601String() : '';
             $content['post_image'] = $page->featured_image ?: ($content['hero_image'] ?? '');
+            $content['post_image_alt'] = (string) ($page->featured_image ? ($content['featured_image_alt'] ?? '') : ($content['hero_image_alt'] ?? ''));
             $content['post_excerpt'] = $page->excerpt;
             $content['post_category_id'] = $page->category_id;
             $cat = $page->category_id ? \App\Models\Category::find($page->category_id) : null;

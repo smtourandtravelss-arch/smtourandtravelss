@@ -127,13 +127,15 @@ class SiteSettings extends Page
                     ->helperText('Words in [square brackets] show in yellow.'),
                 TextInput::make('tagline')->label('Tagline (shown next to the logo only when the name is shown)')->maxLength(120),
                 Toggle::make('show_name_with_logo')->label('Show business name next to the logo')->inline(false),
-                TextInput::make('website_url')->label('Website address (optional)')->url()->placeholder('https://www.yourdomain.com')
-                    ->helperText('Leave empty to detect automatically.'),
+                TextInput::make('website_url')->label('Main website address')->url()->placeholder('https://www.smcabservice.in')
+                    ->dehydrateStateUsing(fn (?string $state) => rtrim(trim((string) $state), '/'))
+                    ->helperText('Used for canonical tags, sitemap, share links and the www redirect: smcabservice.in (with or without www) opens this address. Write it exactly, e.g. https://www.smcabservice.in. Empty = the address the visitor typed.'),
             ]),
             Section::make('Logo & icons')->columns(3)->schema([
                 F::image('logo', 'general', 'Logo (wide, e.g. 276 × 124 WebP/PNG)'),
                 F::image('favicon', 'general', 'Browser tab icon (favicon) — empty = logo'),
                 F::image('apple_touch_icon', 'general', 'Phone home-screen icon (180 × 180, optional)'),
+                F::alt('logo_alt')->label('Logo ALT text')->placeholder('Empty = business name')->columnSpanFull(),
             ]),
         ]);
     }
@@ -182,6 +184,7 @@ class SiteSettings extends Page
                 ->collapsible()->schema([$this->links('home_menu', 'Home page menu links')]),
             Section::make('Inner page banner')->schema([
                 F::image('inner_hero_image', 'banners', 'Default banner photo of inner pages (About, Contact, Privacy …)'),
+                F::alt('inner_hero_image_alt')->placeholder('Empty = page name'),
             ]),
         ]);
     }
@@ -324,6 +327,7 @@ class SiteSettings extends Page
                 TextInput::make('cta_wa_text')->label('WhatsApp button text')->helperText('Write - to hide'),
                 TextInput::make('cta_book_text')->label('Book button text (opens popup)')->helperText('Write - to hide'),
                 F::image('cta_image', 'banners', 'Faint background photo (optional)'),
+                F::alt('cta_image_alt'),
             ]),
             Section::make('Thank-you page buttons')->columns(3)->schema([
                 TextInput::make('thankyou.call_text')->label('Call button text'),
@@ -549,6 +553,7 @@ class SiteSettings extends Page
                 TextInput::make('google_site_verification')->label('Google Search Console verification code')->helperText('Only the content="…" value of the meta tag.'),
                 TextInput::make('bing_site_verification')->label('Bing verification code'),
                 F::image('default_og_image', 'social', 'Default share image (1200 × 630)'),
+                F::alt('default_og_image_alt')->label('Default share image ALT text'),
                 Textarea::make('robots_extra')->label('Extra robots.txt lines (advanced)')->rows(4),
             ]),
             Text::make(fn () => 'Sitemap: '.url('sitemap.xml').'  ·  Robots: '.url('robots.txt').'  — submit the sitemap in Google Search Console.'),

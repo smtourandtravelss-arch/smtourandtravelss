@@ -19,7 +19,7 @@
         <button type="button" class="hcp-btn" x-bind:class="{ on: mode === 'desktop' }" x-on:click="mode = 'desktop'">🖥️ Desktop</button>
         <button type="button" class="hcp-btn" x-bind:class="{ on: mode === 'mobile' }" x-on:click="mode = 'mobile'">📱 Mobile</button>
         <button type="button" class="hcp-btn" wire:click="$refresh">🔄 Refresh preview</button>
-        <span style="font-size:12px;color:#6b7280">Shows your unsaved changes. Newly uploaded photos appear after you save.</span>
+        <span style="font-size:12px;color:#6b7280">Shows your unsaved changes, including newly uploaded photos.</span>
     </div>
 
     <div x-ref="box" style="display:flex;justify-content:center;background:#d1d5db;border-radius:12px;padding:12px;min-height:75vh">

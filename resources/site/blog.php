@@ -51,7 +51,8 @@ function hc_post_cards_html($posts)
         $img = $p->featured_image ?: (isset($c['hero_image']) ? $c['hero_image'] : '');
         $text = trim((string)$p->excerpt) !== '' ? $p->excerpt : (isset($c['hero_text']) ? $c['hero_text'] : '');
         $h .= '<article class="post-card"><a class="pc-img" href="' . hc_e(hc_url($p->slug)) . '" tabindex="-1" aria-hidden="true">';
-        if ($img) { $h .= '<img src="' . hc_e(hc_img($img)) . '" alt="' . hc_e($p->title) . '" loading="lazy" decoding="async" width="600" height="340">'; }
+        $imgAlt = trim((string)($p->featured_image ? ($c['featured_image_alt'] ?? '') : ($c['hero_image_alt'] ?? '')));
+        if ($img) { $h .= '<img src="' . hc_e(hc_img($img)) . '" alt="' . hc_e($imgAlt !== '' ? $imgAlt : $p->title) . '" loading="lazy" decoding="async" width="600" height="340">'; }
         $h .= '</a><div class="pc-body">';
         if ($p->category) { $h .= '<a class="post-cat" href="' . hc_e(hc_url('category/' . $p->category->slug)) . '">' . hc_e($p->category->name) . '</a>'; }
         $h .= '<h3><a href="' . hc_e(hc_url($p->slug)) . '">' . hc_e($p->title) . '</a></h3>';

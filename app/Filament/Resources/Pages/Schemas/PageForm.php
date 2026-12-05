@@ -15,6 +15,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Flex;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -32,25 +33,29 @@ class PageForm
     public static function configure(Schema $schema, string $type = 'page'): Schema
     {
         return $schema->components([
-            Tabs::make('page')->persistTabInQueryString()->columnSpanFull()->tabs([
-                Tab::make('Content')->icon(Heroicon::OutlinedPencilSquare)->schema(static::contentTab($type)),
-                Tab::make('SEO')->icon(Heroicon::OutlinedMagnifyingGlass)->schema(static::seoTab($type))
-                    ->badge(fn (?Page $record) => $record?->seo_score !== null ? $record->seo_score.'/100' : null)
-                    ->badgeColor(fn (?Page $record) => SeoAnalyzer::color((int) $record?->seo_score)),
-                Tab::make('Advanced')->icon(Heroicon::OutlinedCog6Tooth)->schema([
-                    Textarea::make('custom_schema')->label('Custom schema markup (JSON-LD)')->rows(10)
-                        ->placeholder('{ "@context": "https://schema.org", "@type": "Product", "name": "…" }')
-                        ->helperText('Paste schema markup from any generator — with or without the <script type="application/ld+json"> tags. It is added to this page only. FAQ schema is made automatically from the FAQ section; Breadcrumb schema is automatic too.')
-                        ->rules([fn () => function (string $attribute, $value, \Closure $fail) {
-                            $json = trim(preg_replace('~^\s*<script[^>]*>|</script>\s*$~i', '', (string) $value));
-                            if ($json !== '' && json_decode($json) === null) {
-                                $fail('This is not valid JSON. Please check commas and quotes.');
-                            }
-                        }]),
-                    Textarea::make('content.head_code')->label('Extra code in <head> for this page only')->rows(6)
-                        ->helperText('Example: a page-specific Google Ads tag or schema JSON-LD. Leave empty if not needed.'),
+            // Editor on the left, live preview on the right (wide screens; smaller screens use the "Live preview" button)
+            Flex::make([
+                Tabs::make('page')->persistTabInQueryString()->columnSpanFull()->tabs([
+                    Tab::make('Content')->icon(Heroicon::OutlinedPencilSquare)->schema(static::contentTab($type)),
+                    Tab::make('SEO')->icon(Heroicon::OutlinedMagnifyingGlass)->schema(static::seoTab($type))
+                        ->badge(fn (?Page $record) => $record?->seo_score !== null ? $record->seo_score.'/100' : null)
+                        ->badgeColor(fn (?Page $record) => SeoAnalyzer::color((int) $record?->seo_score)),
+                    Tab::make('Advanced')->icon(Heroicon::OutlinedCog6Tooth)->schema([
+                        Textarea::make('custom_schema')->label('Custom schema markup (JSON-LD)')->rows(10)
+                            ->placeholder('{ "@context": "https://schema.org", "@type": "Product", "name": "…" }')
+                            ->helperText('Paste schema markup from any generator — with or without the <script type="application/ld+json"> tags. It is added to this page only. FAQ schema is made automatically from the FAQ section; Breadcrumb schema is automatic too.')
+                            ->rules([fn () => function (string $attribute, $value, \Closure $fail) {
+                                $json = trim(preg_replace('~^\s*<script[^>]*>|</script>\s*$~i', '', (string) $value));
+                                if ($json !== '' && json_decode($json) === null) {
+                                    $fail('This is not valid JSON. Please check commas and quotes.');
+                                }
+                            }]),
+                        Textarea::make('content.head_code')->label('Extra code in <head> for this page only')->rows(6)
+                            ->helperText('Example: a page-specific Google Ads tag or schema JSON-LD. Leave empty if not needed.'),
+                    ]),
                 ]),
-            ]),
+                View::make('filament.live-preview-panel')->grow(false),
+            ])->from('xl')->extraAttributes(['class' => 'hc-split'])->columnSpanFull(),
         ]);
     }
 
@@ -105,6 +110,7 @@ class PageForm
                 DateTimePicker::make('published_at')->label('Publish date')->default(now())->seconds(false),
                 Textarea::make('excerpt')->label('Short summary (shown in blog list & Google)')->rows(2)->maxLength(300)->columnSpanFull(),
                 F::image('featured_image', 'blog', 'Featured photo (1200 × 630)')->columnSpanFull(),
+                F::alt('content.featured_image_alt')->placeholder('Empty = post title')->columnSpanFull(),
             ]),
 
             // Landing page options (this page only; defaults are in Site Settings → Landing Pages)
@@ -131,6 +137,7 @@ class PageForm
                     Textarea::make('content.hero_text')->label('Line under heading')->rows(2)
                         ->visible(fn (Get $get) => $get('template') !== 'thank-you'),
                     F::image('content.hero_image', 'banners', 'Banner photo (1600 × 600) — empty = default from Site Settings'),
+                    F::alt('content.hero_image_alt')->placeholder('Empty = page name'),
                 ]),
 
             // ---------------- ALL SERVICES ----------------
@@ -203,8 +210,12 @@ class PageForm
                         Toggle::make('robots_index')->label('Show in Google (index)')->default($type !== 'landing')->inline(false)->live(),
                         Toggle::make('robots_follow')->label('Follow links (follow)')->default(true)->inline(false),
                         Toggle::make('in_sitemap')->label('Include in sitemap.xml')->default($type !== 'landing')->inline(false),
-                        TextInput::make('canonical_url')->label('Canonical URL (optional)')->url()->maxLength(255)->columnSpanFull()
-                            ->helperText('Only if this page is a copy of another page. Empty = this page itself.'),
+                        TextInput::make('canonical_url')->label('Canonical URL (optional)')->maxLength(255)->columnSpanFull()
+                            ->placeholder(fn (Get $get) => static::autoCanonical((string) $get('slug')))
+                            ->regex('~^(https?://\S+|/\S*)$~i')
+                            ->validationMessages(['regex' => 'Write a full link (https://www.smcabservice.in/…) or a path that starts with / (e.g. /about-us.php).'])
+                            ->dehydrateStateUsing(fn (?string $state) => filled($state) ? trim($state) : null)
+                            ->helperText('Empty = automatic (shown in grey): this page on the main address from Site Settings → Website address, always https://www — never http:// or without www. Fill it only when this page is a copy of another page: a full link or a path like /about-us.php.'),
                         Select::make('schema_type')->label('Schema type (structured data)')->columnSpanFull()
                             ->options([
                                 'WebPage' => 'Web page (normal)',
@@ -221,6 +232,7 @@ class PageForm
                         TextInput::make('og_title')->label('Share title')->maxLength(150)->placeholder('Empty = SEO title'),
                         Textarea::make('og_description')->label('Share description')->rows(2)->maxLength(300)->placeholder('Empty = meta description'),
                         F::image('og_image', 'social', 'Share image (1200 × 630)')->columnSpanFull(),
+                        F::alt('content.og_image_alt')->label('Share image ALT text')->columnSpanFull(),
                     ]),
                 ]),
                 Group::make()->columnSpan(['lg' => 2])->schema([
@@ -360,6 +372,15 @@ class PageForm
         return $page;
     }
 
+    /** The canonical address a page gets when its "Canonical URL" is empty. */
+    public static function autoCanonical(string $slug): string
+    {
+        $base = rtrim((string) (\App\Models\Setting::get('website_url') ?: url('/')), '/');
+        $slug = trim($slug, '/');
+
+        return $base.'/'.($slug === 'home' ? '' : $slug);
+    }
+
     /** SEO analysis of the CURRENT (unsaved) form values. */
     public static function liveAnalysis($livewire, ?Page $record): array
     {
@@ -370,7 +391,7 @@ class PageForm
     protected static function normalize(mixed $v): mixed
     {
         if (is_object($v)) {
-            return '';
+            return static::uploadUrl($v);
         }
         if (! is_array($v)) {
             return $v;
@@ -379,7 +400,7 @@ class PageForm
             $key = array_key_first($v);
             $val = $v[$key];
             if (is_string($key) && Str::isUuid($key) && (is_string($val) || is_object($val))) {
-                return is_object($val) ? '' : $val;
+                return is_object($val) ? static::uploadUrl($val) : $val;
             }
         }
         if ($v === []) {
@@ -387,5 +408,15 @@ class PageForm
         }
 
         return array_map(fn ($x) => static::normalize($x), $v);
+    }
+
+    /** A photo uploaded but not saved yet: its temporary address, so the preview can show it. */
+    protected static function uploadUrl(object $file): string
+    {
+        try {
+            return $file instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile ? (string) $file->temporaryUrl() : '';
+        } catch (\Throwable) {
+            return '';
+        }
     }
 }

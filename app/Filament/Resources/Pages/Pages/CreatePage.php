@@ -2,14 +2,21 @@
 
 namespace App\Filament\Resources\Pages\Pages;
 
+use App\Filament\Resources\Pages\Concerns\HasLivePreview;
 use App\Filament\Resources\Pages\PageResource;
 use App\Filament\Resources\Pages\Schemas\PageForm;
 use App\Services\SeoAnalyzer;
+use Filament\Support\Enums\Width;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreatePage extends CreateRecord
 {
+    use HasLivePreview;
+
     protected static string $resource = PageResource::class;
+
+    /** Full width: the live preview sits next to the form. */
+    protected Width|string|null $maxContentWidth = Width::Full;
 
     protected function getHeaderActions(): array
     {

@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Main address: https://www.smcabservice.in — one 301 for http:// and for the address without www
+    RewriteCond %{HTTP_HOST} ^smcabservice\.in$ [NC]
+    RewriteRule ^ https://www.smcabservice.in%{REQUEST_URI} [L,R=301]
+
     # Force HTTPS (skipped on localhost)
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https

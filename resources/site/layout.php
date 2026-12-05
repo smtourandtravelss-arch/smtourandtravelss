@@ -95,14 +95,16 @@ function hc_head()
     $name = s('business_name', 'Website');
     $title = hc_page_title();
     $desc = c('seo_description', '');
-    $canon = c('canonical_url', '') !== '' ? c('canonical_url') : ($page === 'home' ? hc_abs('') : hc_abs($page));
+    $canon = hc_canonical();
     $ogTitle = c('og_title', '') !== '' ? c('og_title') : $title;
     $ogDesc = c('og_description', '') !== '' ? c('og_description') : $desc;
     $hero = hc_page_hero_image();
     $ogImg = c('og_image', '');
+    $ogAlt = $ogImg !== '' ? c('og_image_alt', '') : '';
     if ($ogImg === '') { $ogImg = $hero; }
-    if ($ogImg === '') { $ogImg = s('default_og_image', ''); }
-    if ($ogImg === '') { $ogImg = s('logo', ''); }
+    if ($ogImg === '') { $ogImg = s('default_og_image', ''); $ogAlt = s('default_og_image_alt', ''); }
+    if ($ogImg === '') { $ogImg = s('logo', ''); $ogAlt = s('logo_alt', ''); }
+    if (trim((string)$ogAlt) === '') { $ogAlt = $ogTitle; }
     $index = on(c('robots_index', true)) && !on(c('noindex', false));
     $follow = on(c('robots_follow', true)) && $index;
 
@@ -119,7 +121,7 @@ function hc_head()
     echo '<meta property="og:title" content="' . hc_e($ogTitle) . '">' . "\n";
     if ($ogDesc !== '') { echo '<meta property="og:description" content="' . hc_e($ogDesc) . '">' . "\n"; }
     echo '<meta property="og:url" content="' . hc_e($canon) . '">' . "\n";
-    if ($ogImg) { echo '<meta property="og:image" content="' . hc_e(hc_abs_img($ogImg)) . '">' . "\n"; }
+    if ($ogImg) { echo '<meta property="og:image" content="' . hc_e(hc_abs_img($ogImg)) . '">' . "\n" . '<meta property="og:image:alt" content="' . hc_e($ogAlt) . '">' . "\n"; }
     echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
     if ($hero !== '') { echo '<link rel="preload" as="image" href="' . hc_e(hc_img($hero)) . '" fetchpriority="high">' . "\n"; }
     echo '<meta name="theme-color" content="' . hc_e(s('colors.dark', '#0F1B33')) . '">' . "\n";
@@ -238,7 +240,7 @@ function hc_logo($class = 'logo', $h = 62)
     $tag = hc_landing() ? 'span' : 'a';
     $out = '<' . $tag . ($tag === 'a' ? ' href="' . hc_e(hc_url('')) . '"' : '') . ' class="' . $class . '" aria-label="' . hc_e($name) . '">';
     if (s('logo', '') !== '') {
-        $out .= '<img src="' . hc_e(hc_img(s('logo'))) . '" alt="' . hc_e($name) . '" width="' . round($h * 138 / 62) . '" height="' . $h . '">';
+        $out .= '<img src="' . hc_e(hc_img(s('logo'))) . '" alt="' . hc_e(s('logo_alt', '') !== '' ? s('logo_alt') : $name) . '" width="' . round($h * 138 / 62) . '" height="' . $h . '">';
     } else {
         $out .= '<span class="logo-mark">' . hc_icon('car') . '</span>';
     }
@@ -327,9 +329,11 @@ function hc_inner_hero($withTitle = true, $style = '')
 {
     $name = c('page_name', '') !== '' ? c('page_name') : hc_plain_title(c('hero_title', ''));
     $img = c('hero_image', '') !== '' ? c('hero_image') : s('inner_hero_image', '');
+    $imgAlt = c('hero_image', '') !== '' ? c('hero_image_alt', '') : s('inner_hero_image_alt', '');
+    if (trim((string)$imgAlt) === '') { $imgAlt = hc_plain_title($name); }
     $text = c('hero_text', '');
     if ($text === '' && c('last_updated', '') !== '') { $text = 'Last updated: ' . c('last_updated'); }
-    echo '<section class="ihero">' . ($img !== '' ? '<div class="bg"' . hc_bg($img) . '></div>' : '') . '<div class="wrap"' . $style . '>';
+    echo '<section class="ihero">' . ($img !== '' ? '<div class="bg"' . hc_bg($img, $imgAlt) . '></div>' : '') . '<div class="wrap"' . $style . '>';
     if ($withTitle) {
         echo '<h1>' . hc_title(c('hero_title', '') !== '' ? c('hero_title') : $name) . '</h1>';
         if ($text !== '') { echo '<p>' . hc_e($text) . '</p>'; }
@@ -348,10 +352,11 @@ function hc_cta_band($d = array())
     $heading = $g('heading', s('cta_heading', 'Need help today?'));
     $text = $g('text', s('cta_text', ''));
     $img = $g('image', s('cta_image', ''));
+    $imgAlt = $g('image') !== '' ? $g('image_alt') : s('cta_image_alt', '');
     $app = $g('appliance', hc_page_app());
     $top = !isset($d['space_top']) || on($d['space_top']);
     $h = '<section class="sec sec-cta"' . ($top ? '' : ' style="padding-top:0"') . '><div class="wrap"><div class="cta-band rv">';
-    if ($img !== '') { $h .= '<div class="bg"' . hc_bg($img) . '></div>'; }
+    if ($img !== '') { $h .= '<div class="bg"' . hc_bg($img, $imgAlt) . '></div>'; }
     $h .= '<div><h2>' . hc_title($heading) . '</h2>' . ($text !== '' ? '<p>' . hc_e($text) . '</p>' : '') . '</div>';
     $h .= '<div class="btns">';
     $call = $g('call_text', s('cta_call_text', 'Call Now'));
@@ -383,7 +388,7 @@ function hc_layout_end($showCta = true)
     // Footer
     echo '<footer class="site"><div class="wrap"><div class="f-grid"><div>';
     if (s('logo', '') !== '') {
-        echo '<div class="f-logo"><img src="' . hc_e(hc_img(s('logo'))) . '" alt="' . hc_e(s('business_name')) . '" width="116" height="52" loading="lazy"></div>';
+        echo '<div class="f-logo"><img src="' . hc_e(hc_img(s('logo'))) . '" alt="' . hc_e(s('logo_alt', '') !== '' ? s('logo_alt') : s('business_name')) . '" width="116" height="52" loading="lazy"></div>';
     } else {
         echo '<div class="f-brand">' . hc_logo('logo light') . '</div>';
     }

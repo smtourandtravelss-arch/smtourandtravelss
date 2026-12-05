@@ -15,7 +15,7 @@ return [
     'show_name_with_logo' => false,
     'favicon' => 'images/general/favicon.svg',
     'apple_touch_icon' => '',
-    'website_url' => '',
+    'website_url' => 'https://www.smcabservice.in',
 
     // Local SEO (Google Business Profile: SM Cab Service - Taxi Service In Dehradun)
     'schema_type' => 'TaxiService',

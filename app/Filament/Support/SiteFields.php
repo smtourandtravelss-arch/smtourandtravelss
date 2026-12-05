@@ -258,6 +258,7 @@ class SiteFields
                     Grid::make(2)->schema([
                         static::image('image', 'banners', 'Background photo (1600 × 900)'),
                         Grid::make(1)->schema([
+                            static::alt(),
                             TextInput::make('pill')->label('Small label above heading')->maxLength(120),
                             static::appliance(),
                         ]),
@@ -431,6 +432,7 @@ class SiteFields
                             TextInput::make('badge_big')->label('Orange box – title'),
                             TextInput::make('badge_text')->label('Orange box – text'),
                             static::alt(),
+                            TextInput::make('small_image_alt')->label('Small photo ALT text')->maxLength(150),
                         ]),
                     ]),
                     ...static::head(),
@@ -487,7 +489,10 @@ class SiteFields
                         Toggle::make('space_top')->label('Space above the banner')->default(true)->inline(false)
                             ->helperText('Turn off when the section above has a white background.'),
                     ]),
-                    static::image('image', 'banners', 'Background photo (optional — empty = from Site Settings)'),
+                    Grid::make(2)->schema([
+                        static::image('image', 'banners', 'Background photo (optional — empty = from Site Settings)'),
+                        static::alt(),
+                    ]),
                 ]),
 
             Block::make('split')->label('Photo + Text Rows')->icon(Heroicon::OutlinedPhoto)

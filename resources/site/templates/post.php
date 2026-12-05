@@ -5,7 +5,7 @@
     <?php if (c('post_date', '') !== ''): ?><time><?= hc_e(c('post_date')) ?></time><?php endif; ?>
     <?php if (c('post_category', '') !== ''): ?><a class="post-cat" href="<?= hc_e(c('post_category_url')) ?>"><?= hc_e(c('post_category')) ?></a><?php endif; ?>
   </p>
-  <?php if (c('post_image', '') !== ''): ?><img class="post-feature" src="<?= hc_e(hc_img(c('post_image'))) ?>" alt="<?= hc_e(hc_plain_title(c('page_name', ''))) ?>" width="1200" height="630"><?php endif; ?>
+  <?php if (c('post_image', '') !== ''): ?><img class="post-feature" src="<?= hc_e(hc_img(c('post_image'))) ?>" alt="<?= hc_e(trim(c('post_image_alt', '')) !== '' ? c('post_image_alt') : hc_plain_title(c('page_name', ''))) ?>" width="1200" height="630"><?php endif; ?>
 </div></section>
 <?php endif; ?>
 <?= hc_blocks(c('blocks', array())) ?>

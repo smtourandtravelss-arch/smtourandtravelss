@@ -111,6 +111,32 @@ function hc_abs($link = '')
     return hc_site_url() . '/' . $link;
 }
 
+/**
+ * Canonical address of the page being shown: always on the main domain from
+ * Site Settings → Website address (e.g. https://www.smcabservice.in/about-us.php),
+ * never the address the visitor typed (http://, without www, ?query …).
+ * A page's own "Canonical URL" wins; a path like /about-us.php is put on the main domain.
+ */
+function hc_canonical()
+{
+    $page = $GLOBALS['HC']['page'];
+    $own = hc_abs($page === 'home' ? '' : $page);
+    $set = trim((string)c('canonical_url', ''));
+    if ($set === '') { return $own; }
+    if (preg_match('~^https?://~i', $set)) {
+        // own domain written as http:// or without www → the main address
+        $main = strtolower((string)parse_url(hc_site_url(), PHP_URL_HOST));
+        $host = strtolower((string)parse_url($set, PHP_URL_HOST));
+        if ($main !== '' && preg_replace('~^www\.~', '', $host) === preg_replace('~^www\.~', '', $main)) {
+            $path = (string)parse_url($set, PHP_URL_PATH);
+            $query = (string)parse_url($set, PHP_URL_QUERY);
+            return hc_abs($path) . ($query !== '' ? '?' . $query : '');
+        }
+        return $set;
+    }
+    return hc_abs(preg_replace('~[?#].*$~', '', $set));
+}
+
 function hc_img($path)
 {
     $path = trim((string)$path);
@@ -134,12 +160,14 @@ function hc_asset($path)
     return hc_base() . '/' . $path . '?v=' . $v;
 }
 
-/** CSS background-image style for a photo. */
-function hc_bg($path)
+/** CSS background-image style for a photo (+ ALT text for screen readers when given). */
+function hc_bg($path, $alt = '')
 {
     $path = trim((string)$path);
     if ($path === '') { return ''; }
-    return ' style="background-image:url(\'' . hc_e(str_replace(array("'", '"', '(', ')'), '', hc_img($path))) . '\')"';
+    $alt = trim((string)$alt);
+    return ' style="background-image:url(\'' . hc_e(str_replace(array("'", '"', '(', ')'), '', hc_img($path))) . '\')"'
+        . ($alt !== '' ? ' role="img" aria-label="' . hc_e($alt) . '"' : '');
 }
 
 /* ---------------------------------------------------------------------

@@ -225,7 +225,7 @@ function hc_block_hero_form($d, $i = 0)
     $app = hc_d_app($d);
     $form = on(hc_bd($d, 'form_show', true));
     $h = '<section class="hero' . ($form ? '' : ' no-form') . '"' . hc_anchor_attr($d) . '>';
-    if (hc_bd($d, 'image') !== '') { $h .= '<div class="hero-bg"' . hc_bg(hc_bd($d, 'image')) . '></div>'; }
+    if (hc_bd($d, 'image') !== '') { $h .= '<div class="hero-bg"' . hc_bg(hc_bd($d, 'image'), hc_bd($d, 'image_alt', hc_plain_title(hc_bd($d, 'heading')))) . '></div>'; }
     $h .= '<div class="wrap"><div>';
     if (hc_bd($d, 'pill') !== '') { $h .= '<div class="hero-pill"><i class="dot"></i>' . hc_e(hc_bd($d, 'pill')) . '</div>'; }
     $h .= '<h1>' . hc_hero_title(hc_bd($d, 'heading', s('business_name'))) . '</h1>';
@@ -359,7 +359,7 @@ function hc_block_why($d)
     $alt = hc_bd($d, 'image_alt', s('business_name'));
     $h = hc_sec_open($d, '', 'why') . '<div class="wrap why-grid"><div class="why-img rv">';
     if (hc_bd($d, 'image') !== '') { $h .= '<div class="main"><img src="' . hc_e(hc_img(hc_bd($d, 'image'))) . '" alt="' . hc_e($alt) . '" loading="lazy" width="1000" height="1100"></div>'; }
-    if (hc_bd($d, 'small_image') !== '') { $h .= '<div class="small"><img src="' . hc_e(hc_img(hc_bd($d, 'small_image'))) . '" alt="" loading="lazy" width="500" height="500"></div>'; }
+    if (hc_bd($d, 'small_image') !== '') { $h .= '<div class="small"><img src="' . hc_e(hc_img(hc_bd($d, 'small_image'))) . '" alt="' . hc_e(hc_bd($d, 'small_image_alt', $alt)) . '" loading="lazy" width="500" height="500"></div>'; }
     if (hc_bd($d, 'badge_big') !== '') { $h .= '<div class="badge"><b>' . hc_e(hc_bd($d, 'badge_big')) . '</b>' . (hc_bd($d, 'badge_text') !== '' ? '<small>' . hc_e(hc_bd($d, 'badge_text')) . '</small>' : '') . '</div>'; }
     $h .= '</div><div class="rv">' . hc_side_head($d) . '<div class="why-list">';
     foreach (hc_list(hc_bd($d, 'items', array())) as $f) {
