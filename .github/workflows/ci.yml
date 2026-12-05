@@ -1,0 +1,95 @@
+# Website check (CI): runs on every push and pull request.
+# Green tick = the code installs, the database updates and the main pages open without errors.
+name: Website check
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Install, database and pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.3 (same as Hostinger)
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, mbstring, fileinfo, pdo_sqlite, gd, zip
+          tools: composer
+          coverage: none
+
+      - name: composer.json is valid
+        run: composer validate --no-check-publish --no-check-all
+
+      - name: Committed vendor folder loads
+        run: |
+          test -f vendor/autoload.php || { echo "vendor/ is missing: Hostinger needs it in the repo"; exit 1; }
+          php -r "require 'vendor/autoload.php'; echo 'vendor OK', PHP_EOL;"
+
+      - name: No PHP syntax errors
+        run: |
+          find app bootstrap config database routes resources public -name '*.php' -not -path '*/cache/*' -print0 \
+            | xargs -0 -n1 -P4 php -l > /tmp/lint.txt || { grep -v '^No syntax errors' /tmp/lint.txt; exit 1; }
+          echo "Checked $(wc -l < /tmp/lint.txt) files"
+
+      - name: Prepare a test copy (SQLite, never the live database)
+        run: |
+          cp .env.example .env
+          sed -i "s|^DB_CONNECTION=.*|DB_CONNECTION=sqlite|; s|^DB_DATABASE=.*|DB_DATABASE=$PWD/database/ci.sqlite|; s|^APP_URL=.*|APP_URL=http://127.0.0.1:8000|" .env
+          touch database/ci.sqlite
+          php artisan key:generate --force --no-interaction
+
+      - name: Database migrations run
+        run: php artisan migrate --force --no-interaction
+
+      - name: Website content installs (same seeder as /install)
+        run: |
+          php artisan db:seed --class='Database\Seeders\SiteSeeder' --force --no-interaction
+          echo ci > storage/app/installed.lock
+
+      - name: Migrations are safe to run again ("Update database" button)
+        run: php artisan migrate --force --no-interaction
+
+      - name: Routes, views and config build
+        run: |
+          php artisan route:list --no-interaction > /dev/null
+          php artisan view:cache --no-interaction
+          php artisan config:cache --no-interaction
+          php artisan config:clear --no-interaction
+
+      - name: Main pages open
+        run: |
+          php artisan serve --host=127.0.0.1 --port=8000 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8000/up && break; sleep 1; done
+          fail=0
+          check() { # url expected_code
+            code=$(curl -s -o /tmp/page.html -w '%{http_code}' "http://127.0.0.1:8000$1")
+            if [ "$code" = "$2" ]; then echo "OK   $code $1"; else echo "FAIL $code $1 (expected $2)"; fail=1; fi
+          }
+          for u in / /about-us.php /cab-services.php /blogs.php /contact-us.php \
+                   /dehradun-to-mussoorie-taxi-guide.php /sitemap.xml /robots.txt /admin/login; do
+            check "$u" 200
+          done
+          check /this-page-does-not-exist.php 404
+          curl -s http://127.0.0.1:8000/ | grep -qi '<link rel="canonical"' && echo "OK   canonical tag on home" || { echo "FAIL canonical tag missing on home"; fail=1; }
+          code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Host: smcabservice.in' http://127.0.0.1:8000/about-us.php)
+          case "$code" in 301\ https://www.smcabservice.in/about-us.php) echo "OK   smcabservice.in -> www (301)";; *) echo "FAIL www redirect: $code"; fail=1;; esac
+          exit $fail
+
+      - name: Show the error log
+        if: failure()
+        run: |
+          tail -n 80 storage/logs/laravel.log 2>/dev/null || true
+          tail -n 40 /tmp/server.log 2>/dev/null || true
