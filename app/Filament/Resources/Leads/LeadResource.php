@@ -18,6 +18,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\KeyValueEntry;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -102,6 +103,16 @@ class LeadResource extends Resource
         ]);
     }
 
+    /** Green message after a status change, so it is clear the change was saved. */
+    public static function statusSaved(Lead $lead, ?string $status): void
+    {
+        $label = Lead::STATUSES[$status] ?? (string) $status;
+        Notification::make()->success()
+            ->title('Status saved: '.$label)
+            ->body(trim(($lead->name ?: 'Enquiry').' '.($lead->mobile ? '· '.$lead->mobile : '')).' — now in the "'.$label.'" tab.')
+            ->send();
+    }
+
     public static function statusColor(?string $s): string
     {
         return match ($s) {
@@ -123,6 +134,9 @@ class LeadResource extends Resource
                     ->description(fn (Lead $r) => $r->created_at?->diffForHumans()),
                 TextColumn::make('name')->searchable()->weight('bold')->placeholder('—'),
                 TextColumn::make('mobile')->searchable()->copyable()->placeholder('—'),
+                // Change the status right in the list; a green "saved" message confirms it reached the server
+                SelectColumn::make('status')->options(Lead::STATUSES)->selectablePlaceholder(false)
+                    ->afterStateUpdated(fn (Lead $record, $state) => static::statusSaved($record, $state)),
                 TextColumn::make('item')->label('Cab')->searchable()->placeholder('—')->wrap(),
                 TextColumn::make('trip')->label('Trip')->state(fn (Lead $r) => $r->data['trip']['value'] ?? null)->badge()->color('warning')->placeholder('—')->toggleable(),
                 TextColumn::make('route')->label('Pickup → Drop')->wrap()->toggleable()->placeholder('—')
@@ -136,7 +150,6 @@ class LeadResource extends Resource
                 TextColumn::make('when')->label('Pickup')->toggleable()->placeholder('—')
                     ->state(fn (Lead $r) => trim(($r->data['date']['value'] ?? '').' '.($r->data['time']['value'] ?? '')) ?: null),
                 TextColumn::make('form_name')->label('Form')->toggleable(isToggledHiddenByDefault: true),
-                SelectColumn::make('status')->options(Lead::STATUSES)->selectablePlaceholder(false),
                 IconColumn::make('mail_sent')->label('Email')->boolean()->toggleable(),
             ])
             ->filters([
@@ -160,7 +173,10 @@ class LeadResource extends Resource
                         Select::make('status')->options(Lead::STATUSES)->required(),
                         Textarea::make('notes')->rows(4),
                     ])
-                    ->action(fn (Lead $r, array $data) => $r->update($data)),
+                    ->action(function (Lead $r, array $data) {
+                        $r->update($data);
+                        static::statusSaved($r, $r->status);
+                    }),
                 DeleteAction::make()->iconButton(),
             ])
             ->headerActions([
@@ -171,7 +187,10 @@ class LeadResource extends Resource
                     BulkAction::make('exportSelected')->label('Export selected (CSV)')->icon(Heroicon::OutlinedArrowDownTray)
                         ->action(fn (Collection $records) => static::csv($records)),
                     BulkAction::make('markCalled')->label('Mark as Called')->icon(Heroicon::OutlinedCheck)
-                        ->action(fn (Collection $records) => $records->each->update(['status' => 'called'])),
+                        ->action(function (Collection $records) {
+                            $records->each->update(['status' => 'called']);
+                            Notification::make()->success()->title($records->count().' enquiries marked as Called')->send();
+                        }),
                     DeleteBulkAction::make(),
                 ]),
             ]);

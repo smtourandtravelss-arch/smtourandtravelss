@@ -27,7 +27,10 @@ class ViewLead extends ViewRecord
                     Select::make('status')->options(\App\Models\Lead::STATUSES)->required(),
                     Textarea::make('notes')->rows(4),
                 ])
-                ->action(fn (array $data) => $this->record->update($data)),
+                ->action(function (array $data) {
+                    $this->record->update($data);
+                    LeadResource::statusSaved($this->record, $this->record->status);
+                }),
             DeleteAction::make(),
         ];
     }
