@@ -214,7 +214,8 @@ class PageForm
                             ->placeholder(fn (Get $get) => static::autoCanonical((string) $get('slug')))
                             ->regex('~^(https?://\S+|/\S*)$~i')
                             ->validationMessages(['regex' => 'Write a full link (https://www.smcabservice.in/…) or a path that starts with / (e.g. /about-us.php).'])
-                            ->dehydrateStateUsing(fn (?string $state) => filled($state) ? trim($state) : null)
+                            // "/public/…" (copied while the site showed it) is never part of a page address
+                            ->dehydrateStateUsing(fn (?string $state) => filled($state) ? preg_replace('~^(https?://[^/]+)?/public(?=/|$)~i', '$1', trim($state)) : null)
                             ->helperText('Empty = automatic (shown in grey): this page on the main address from Site Settings → Website address, always https://www — never http:// or without www. Fill it only when this page is a copy of another page: a full link or a path like /about-us.php.'),
                         Select::make('schema_type')->label('Schema type (structured data)')->columnSpanFull()
                             ->options([

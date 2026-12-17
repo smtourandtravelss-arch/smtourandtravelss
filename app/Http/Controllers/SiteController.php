@@ -130,7 +130,7 @@ class SiteController extends Controller
             if ($canon !== '' && str_starts_with($canon, '/')) {
                 $canon = $base.'/'.ltrim(preg_replace('~[?#].*$~', '', $canon), '/');
             }
-            $same = fn (string $u) => strtolower(rtrim(preg_replace('~^https?://(www\.)?~i', '', $u), '/'));
+            $same = fn (string $u) => strtolower(rtrim(preg_replace(['~^https?://(www\.)?~i', '~^([^/]*)/public(?=/|$)~i'], ['', '$1'], $u), '/'));
             if ($canon !== '' && $same($canon) !== $same($loc)) {
                 continue; // canonical points elsewhere
             }

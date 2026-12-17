@@ -128,13 +128,14 @@ function hc_canonical()
         $main = strtolower((string)parse_url(hc_site_url(), PHP_URL_HOST));
         $host = strtolower((string)parse_url($set, PHP_URL_HOST));
         if ($main !== '' && preg_replace('~^www\.~', '', $host) === preg_replace('~^www\.~', '', $main)) {
-            $path = (string)parse_url($set, PHP_URL_PATH);
+            // "/public/…" was copied from the address bar while the site showed it: never part of a page address
+            $path = preg_replace('~^/public(?=/|$)~i', '', (string)parse_url($set, PHP_URL_PATH));
             $query = (string)parse_url($set, PHP_URL_QUERY);
             return hc_abs($path) . ($query !== '' ? '?' . $query : '');
         }
         return $set;
     }
-    return hc_abs(preg_replace('~[?#].*$~', '', $set));
+    return hc_abs(preg_replace(array('~[?#].*$~', '~^/public(?=/|$)~i'), '', $set));
 }
 
 function hc_img($path)
