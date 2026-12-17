@@ -7,6 +7,13 @@
 
     # smcabservice.in → https://www.smcabservice.in is in the .htaccess one folder up (public_html)
 
+    # Addresses typed with /public (www.smcabservice.in/public/about-us.php) → the same page without it.
+    # It has to be here: for /public/... requests the server reads only this file, not the one in public_html.
+    # THE_REQUEST is what the visitor typed, so normal pages (sent here internally) are never redirected.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/public(?:/([^\s?]*))?[\s?] [NC]
+    RewriteRule ^ https://%{HTTP_HOST}/%1 [L,R=301,NE]
+
     # Force HTTPS (skipped on localhost)
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https

@@ -19,6 +19,10 @@ on:
         description: "Only list what would be uploaded, upload nothing"
         type: boolean
         default: false
+      include_vendor:
+        description: "Also upload vendor/ (only after composer updates; takes much longer)"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-hostinger
@@ -31,7 +35,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
 
     steps:
       - name: Get the checked code
@@ -67,7 +71,10 @@ jobs:
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           dry-run: ${{ inputs.dry_run || false }}
           log-level: standard
+          # vendor/ (about 14,000 files) is already on the server and only changes after a composer
+          # update: sending it every time made the upload run past the time limit and get cancelled.
           exclude: |
+            ${{ inputs.include_vendor && '**/.git*' || 'vendor/**' }}
             **/.git*
             **/.git*/**
             **/node_modules/**
