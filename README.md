@@ -17,10 +17,10 @@ See [INSTALL-HOSTINGER.txt](INSTALL-HOSTINGER.txt). Deploy this repository with 
 | URL | Made of |
 |---|---|
 | `/` | Home — Banner + Booking Form (One Way / Round Trip / Local / Airport tabs), Trust Badges, Service Tiles, One Way vs Round Trip, Popular Routes, Cab Cards, Char Dham & Hill Tours, FAQ, Why Choose Us, Google Reviews, Trust Factor, CTA |
-| `/about-us.php`, `/cab-services.php`, `/join-us.php`, `/contact-us.php` | Company pages (text from the Google Business Profile) |
-| `/dehradun-airport-taxi.php`, `/dehradun-to-mussoorie-taxi.php`, `/dehradun-to-rishikesh-haridwar-taxi.php`, `/char-dham-yatra-taxi.php`, `/outstation-taxi-dehradun.php`, `/local-taxi-dehradun.php` | One page per service (footer "Services" links) |
-| `/blogs.php` + 2 sample posts | Blog list + sample posts that show the blog format (article, FAQ, cab cards). Edit, copy or delete them in Admin → Blog Posts |
-| `/privacy-policy.php`, `/terms-and-conditions.php`, `/cancellation-policy.php`, `/photo-credits.php` | Long text design (please review the text) |
+| `/about-us`, `/cab-services`, `/join-us`, `/contact-us` | Company pages (text from the Google Business Profile) |
+| `/dehradun-airport-taxi`, `/dehradun-to-mussoorie-taxi`, `/dehradun-to-rishikesh-haridwar-taxi`, `/char-dham-yatra-taxi`, `/outstation-taxi-dehradun`, `/local-taxi-dehradun` | One page per service (footer "Services" links) |
+| `/blogs` + 2 sample posts | Blog list + sample posts that show the blog format (article, FAQ, cab cards). Edit, copy or delete them in Admin → Blog Posts |
+| `/privacy-policy`, `/terms-and-conditions`, `/cancellation-policy`, `/photo-credits` | Long text design (please review the text) |
 | `/thank-you` | Shown after every form |
 
 Not set yet (fill in Admin → Site Settings): email address and "Send enquiries to" email, SMTP, logo, social links, Google Search Console / Bing codes and tracking codes. Fares are "Get Quote" until real fares are added in Admin → Cabs & Fares.
@@ -35,7 +35,7 @@ Not set yet (fill in Admin → Site Settings): email address and "Send enquiries
 | `app/Filament/Support/SiteFields.php` | Admin fields of every section |
 | `app/Http/Controllers/EnquiryController.php` | Form handler (validation, lead, email, thank-you / WhatsApp) |
 | `config/site_defaults.php` | Default settings copied in at install (business details, phone, WhatsApp, booking form fields, colours …) |
-| `public/images/cabs/` | Default car photos (Wikimedia Commons, see `/photo-credits.php`) — replace from Admin → Cabs & Fares |
+| `public/images/cabs/` | Default car photos (Wikimedia Commons, see `/photo-credits`) — replace from Admin → Cabs & Fares |
 | `database/seeders/data/` | Website content copied in at install (pages, service pages, blog posts, cab cards, legal text) |
 
 ## Run from this folder

@@ -53,7 +53,7 @@ $postCabs = fn () => ['type' => 'services', 'data' => ['show' => true, 'small' =
 // Blog posts — samples of the blog format. Edit or copy them in Admin → Blog Posts.
 $posts = [
     [
-        'slug' => 'dehradun-to-mussoorie-taxi-guide.php',
+        'slug' => 'dehradun-to-mussoorie-taxi-guide',
         'title' => 'Dehradun to Mussoorie Taxi – Distance, Travel Time & Places to Visit',
         'h1' => 'Dehradun to Mussoorie Taxi: Complete Travel Guide',
         'excerpt' => 'Distance, travel time, the best places to visit in Mussoorie and tips for a comfortable hill drive from Dehradun.',
@@ -69,7 +69,7 @@ $posts = [
         ],
     ],
     [
-        'slug' => 'char-dham-yatra-taxi-from-dehradun.php',
+        'slug' => 'char-dham-yatra-taxi-from-dehradun',
         'title' => 'Char Dham Yatra by Taxi from Dehradun – Route & Planning Guide',
         'h1' => 'Char Dham Yatra by Taxi from Dehradun',
         'excerpt' => 'Route, best time, how many days you need, which car to book and a checklist for the Char Dham Yatra from Dehradun.',
@@ -125,12 +125,12 @@ return [
                         'background' => 'white',
                         'anchor' => 'services',
                         'items' => [
-                            ['icon' => 'plane', 'title' => 'Dehradun Airport Taxi', 'text' => 'Pickup & drop at Jolly Grant Airport for Dehradun, Rishikesh and Haridwar.', 'link' => 'dehradun-airport-taxi.php', 'link_text' => 'Airport taxi'],
-                            ['icon' => 'route', 'title' => 'Mussoorie Taxi', 'text' => 'One way, same-day round trip or multi-day tour to the Queen of Hills.', 'link' => 'dehradun-to-mussoorie-taxi.php', 'link_text' => 'Mussoorie taxi'],
-                            ['icon' => 'heart', 'title' => 'Rishikesh & Haridwar', 'text' => 'Ganga Aarti, temples, rafting and ashram visits – drop or round trip.', 'link' => 'dehradun-to-rishikesh-haridwar-taxi.php', 'link_text' => 'Book this trip'],
-                            ['icon' => 'star', 'title' => 'Char Dham Yatra Taxi', 'text' => 'Kedarnath, Badrinath, Gangotri, Yamunotri, Do Dham and Chopta.', 'link' => 'char-dham-yatra-taxi.php', 'link_text' => 'Plan your yatra'],
-                            ['icon' => 'loop', 'title' => 'Outstation Taxi', 'text' => 'Nainital, Jim Corbett, Delhi, Chandigarh and all of Uttarakhand.', 'link' => 'outstation-taxi-dehradun.php', 'link_text' => 'Plan a trip'],
-                            ['icon' => 'car', 'title' => 'Local Taxi in Dehradun', 'text' => 'Hourly cab hire for city rides, shopping and Dehradun sightseeing.', 'link' => 'local-taxi-dehradun.php', 'link_text' => 'Hire local cab'],
+                            ['icon' => 'plane', 'title' => 'Dehradun Airport Taxi', 'text' => 'Pickup & drop at Jolly Grant Airport for Dehradun, Rishikesh and Haridwar.', 'link' => 'dehradun-airport-taxi', 'link_text' => 'Airport taxi'],
+                            ['icon' => 'route', 'title' => 'Mussoorie Taxi', 'text' => 'One way, same-day round trip or multi-day tour to the Queen of Hills.', 'link' => 'dehradun-to-mussoorie-taxi', 'link_text' => 'Mussoorie taxi'],
+                            ['icon' => 'heart', 'title' => 'Rishikesh & Haridwar', 'text' => 'Ganga Aarti, temples, rafting and ashram visits – drop or round trip.', 'link' => 'dehradun-to-rishikesh-haridwar-taxi', 'link_text' => 'Book this trip'],
+                            ['icon' => 'star', 'title' => 'Char Dham Yatra Taxi', 'text' => 'Kedarnath, Badrinath, Gangotri, Yamunotri, Do Dham and Chopta.', 'link' => 'char-dham-yatra-taxi', 'link_text' => 'Plan your yatra'],
+                            ['icon' => 'loop', 'title' => 'Outstation Taxi', 'text' => 'Nainital, Jim Corbett, Delhi, Chandigarh and all of Uttarakhand.', 'link' => 'outstation-taxi-dehradun', 'link_text' => 'Plan a trip'],
+                            ['icon' => 'car', 'title' => 'Local Taxi in Dehradun', 'text' => 'Hourly cab hire for city rides, shopping and Dehradun sightseeing.', 'link' => 'local-taxi-dehradun', 'link_text' => 'Hire local cab'],
                             ['icon' => 'train', 'title' => 'Railway Station & ISBT', 'text' => 'Pickup and drop at Dehradun Railway Station and ISBT.', 'link' => 'popup', 'link_text' => 'Book station cab', 'trip' => 'One Way'],
                             ['icon' => 'bus', 'title' => 'Tempo Traveller', 'text' => 'Spacious traveller for group tours, pilgrimages and family trips.', 'link' => 'popup', 'link_text' => 'Book traveller', 'trip' => 'Round Trip', 'car' => 'Tempo Traveller'],
                         ],
@@ -282,7 +282,7 @@ return [
         /* ------------------------------------------------------------ ABOUT US */
         [
             'title' => 'About Us',
-            'slug' => 'about-us.php',
+            'slug' => 'about-us',
             'template' => 'builder',
             'schema_type' => 'AboutPage',
             'seo_title' => 'About Us | {business} – Taxi Service in Dehradun',
@@ -348,7 +348,7 @@ return [
         /* ------------------------------------------------------------ CAB SERVICES */
         [
             'title' => 'Cab Services',
-            'slug' => 'cab-services.php',
+            'slug' => 'cab-services',
             'template' => 'builder',
             'schema_type' => 'Service',
             'seo_title' => 'Cab Service in Dehradun – Sedan, SUV, Innova & Tempo Traveller | {business}',
@@ -419,7 +419,7 @@ return [
         /* ------------------------------------------------------------ JOIN US */
         [
             'title' => 'Join Us',
-            'slug' => 'join-us.php',
+            'slug' => 'join-us',
             'template' => 'builder',
             'seo_title' => 'Join Us – Drive With {business}, Dehradun',
             'seo_description' => 'Drivers and car owners in Dehradun: join {business}. Send your details on WhatsApp and our team will call you.',
@@ -476,7 +476,7 @@ return [
         /* ------------------------------------------------------------ BLOGS (list of blog posts) */
         [
             'title' => 'Blogs',
-            'slug' => 'blogs.php',
+            'slug' => 'blogs',
             'template' => 'blog',
             'seo_title' => 'Blog – Dehradun & Uttarakhand Travel Guides | {business}',
             'seo_description' => 'Travel guides, taxi tips and route ideas for Dehradun, Mussoorie, Rishikesh, Haridwar, Char Dham and Uttarakhand from {business}.',
@@ -493,7 +493,7 @@ return [
         /* ------------------------------------------------------------ CONTACT US */
         [
             'title' => 'Contact Us',
-            'slug' => 'contact-us.php',
+            'slug' => 'contact-us',
             'template' => 'builder',
             'schema_type' => 'ContactPage',
             'seo_title' => 'Contact Us | {business} – Taxi Service in Dehradun',
@@ -532,7 +532,7 @@ return [
         /* ------------------------------------------------------------ LEGAL */
         [
             'title' => 'Privacy Policy',
-            'slug' => 'privacy-policy.php',
+            'slug' => 'privacy-policy',
             'template' => 'legal',
             'seo_title' => 'Privacy Policy | {business}',
             'seo_description' => 'How {business}, Dehradun collects, uses and protects your personal information.',
@@ -546,7 +546,7 @@ return [
         ],
         [
             'title' => 'Terms & Conditions',
-            'slug' => 'terms-and-conditions.php',
+            'slug' => 'terms-and-conditions',
             'template' => 'legal',
             'seo_title' => 'Terms & Conditions | {business}',
             'seo_description' => 'Terms and conditions for taxi and cab bookings with {business}, Dehradun.',
@@ -560,7 +560,7 @@ return [
         ],
         [
             'title' => 'Cancellation Policy',
-            'slug' => 'cancellation-policy.php',
+            'slug' => 'cancellation-policy',
             'template' => 'legal',
             'seo_title' => 'Cancellation & Refund Policy | {business}',
             'seo_description' => 'Cancellation and refund policy for cab bookings with {business}, Dehradun.',
@@ -574,7 +574,7 @@ return [
         ],
         [
             'title' => 'Photo Credits',
-            'slug' => 'photo-credits.php',
+            'slug' => 'photo-credits',
             'template' => 'legal',
             'seo_title' => 'Photo Credits | {business}',
             'seo_description' => 'Credits and licences of the car photos used on the {business} website.',

@@ -76,13 +76,13 @@ class PageForm
                 TextInput::make('slug')->label('Page URL')->required()->maxLength(120)
                     ->prefix(fn () => rtrim(url('/'), '/').'/')
                     ->regex('/^[A-Za-z0-9](?:[A-Za-z0-9&-]*[A-Za-z0-9])?(?:\.php)?$/')
-                    ->validationMessages(['regex' => 'Use letters, numbers and dashes only (".php" at the end is allowed), e.g. dehradun-to-mussoorie-taxi.php'])
+                    ->validationMessages(['regex' => 'Use letters, numbers and dashes only, e.g. dehradun-to-mussoorie-taxi'])
                     ->unique(ignoreRecord: true)
                     ->disabled(fn (?Page $record) => $record?->slug === 'home' || $record?->slug === 'thank-you')
                     ->dehydrated(fn (?Page $record) => ! in_array($record?->slug, ['home', 'thank-you'], true))
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn (Set $set) => $set('slug_touched', '1'))
-                    ->helperText('Short, with your keyword. Example: dehradun-to-mussoorie-taxi.php'),
+                    ->helperText('Short, with your keyword, without .php. Example: dehradun-to-mussoorie-taxi. The old address with .php opens it too (301).'),
                 $type === 'page'
                     ? Select::make('template')->label('Design')->options(Page::TEMPLATES)->default('builder')->required()
                         ->live()->selectablePlaceholder(false)
@@ -213,10 +213,10 @@ class PageForm
                         TextInput::make('canonical_url')->label('Canonical URL (optional)')->maxLength(255)->columnSpanFull()
                             ->placeholder(fn (Get $get) => static::autoCanonical((string) $get('slug')))
                             ->regex('~^(https?://\S+|/\S*)$~i')
-                            ->validationMessages(['regex' => 'Write a full link (https://www.smcabservice.in/…) or a path that starts with / (e.g. /about-us.php).'])
+                            ->validationMessages(['regex' => 'Write a full link (https://www.smcabservice.in/…) or a path that starts with / (e.g. /about-us).'])
                             // "/public/…" (copied while the site showed it) is never part of a page address
                             ->dehydrateStateUsing(fn (?string $state) => filled($state) ? preg_replace('~^(https?://[^/]+)?/public(?=/|$)~i', '$1', trim($state)) : null)
-                            ->helperText('Empty = automatic (shown in grey): this page on the main address from Site Settings → Website address, always https://www — never http:// or without www. Fill it only when this page is a copy of another page: a full link or a path like /about-us.php.'),
+                            ->helperText('Empty = automatic (shown in grey): this page on the main address from Site Settings → Website address, always https://www — never http:// or without www. Fill it only when this page is a copy of another page: a full link or a path like /about-us.'),
                         Select::make('schema_type')->label('Schema type (structured data)')->columnSpanFull()
                             ->options([
                                 'WebPage' => 'Web page (normal)',

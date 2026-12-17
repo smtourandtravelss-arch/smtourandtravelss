@@ -25,14 +25,15 @@ class SiteSeeder extends Seeder
 
         $data = require __DIR__.'/data/site_content.php';
 
-        // New install: the blog list lives at /blogs.php, so the empty "/blog" page made by the
+        // New install: the blog list lives at /blogs, so the empty "/blog" page made by the
         // migration is removed. On an installed website (home page exists) existing pages are never touched.
-        if (! Page::query()->where('slug', 'home')->exists() && ! Page::query()->where('slug', 'blogs.php')->exists()) {
+        if (! Page::query()->where('slug', 'home')->exists() && ! Page::query()->where('slug', 'blogs')->exists()) {
             Page::query()->where('slug', 'blog')->where('template', 'blog')->whereColumn('updated_at', 'created_at')->delete();
         }
 
         foreach ($data['pages'] as $p) {
-            if (Page::query()->where('slug', $p['slug'])->exists()) {
+            // same page with the old ".php" address counts too (no duplicate pages)
+            if (Page::query()->whereIn('slug', [$p['slug'], $p['slug'].'.php'])->exists()) {
                 continue;
             }
             Page::query()->create([
@@ -41,7 +42,7 @@ class SiteSeeder extends Seeder
                 'template' => $p['template'],
                 'content' => $p['content'],
                 'is_published' => true,
-                'is_system' => in_array($p['slug'], ['home', 'thank-you', 'blogs.php'], true),
+                'is_system' => in_array($p['slug'], ['home', 'thank-you', 'blogs'], true),
                 'seo_title' => $p['seo_title'] ?? null,
                 'seo_description' => $p['seo_description'] ?? null,
                 'focus_keyword' => $p['focus_keyword'] ?? null,
@@ -80,7 +81,8 @@ class SiteSeeder extends Seeder
         // Sample blog posts. Newest first in the data → newest gets the latest time.
         $start = now();
         foreach (array_values($data['posts'] ?? []) as $i => $p) {
-            if (Page::query()->where('slug', $p['slug'])->exists()) {
+            // same page with the old ".php" address counts too (no duplicate pages)
+            if (Page::query()->whereIn('slug', [$p['slug'], $p['slug'].'.php'])->exists()) {
                 continue;
             }
             Page::query()->create([

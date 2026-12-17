@@ -212,7 +212,7 @@ class SiteSettings extends Page
                 TextInput::make('copyright')->label('Copyright line')->helperText('{year} = current year · {business} = business name')->columnSpanFull(),
                 TextInput::make('footer_credit_text')->label('Small text on the right (optional)')->placeholder('Car photos for illustration · Photo credits')
                     ->helperText('Needed while the cab cards use Wikimedia photos (their licence asks for credit). Empty = hidden.'),
-                TextInput::make('footer_credit_link')->label('It opens (page address)')->placeholder('photo-credits.php'),
+                TextInput::make('footer_credit_link')->label('It opens (page address)')->placeholder('photo-credits'),
             ]),
             Section::make('Social media')->description('Paste the full link. Empty = icon hidden.')->columns(2)->schema([
                 TextInput::make('social.facebook')->label('Facebook')->url(),

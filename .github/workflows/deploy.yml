@@ -95,6 +95,8 @@ jobs:
             storage/app/public/**
             storage/app/private/**
             database/*.sqlite
+            # empty (0-byte) file: Hostinger's FTP drops the connection on it ("read ECONNRESET")
+            public/favicon.ico
 
       - name: Wait before retrying the upload
         if: steps.ftp1.outcome == 'failure'
@@ -133,6 +135,8 @@ jobs:
             storage/app/public/**
             storage/app/private/**
             database/*.sqlite
+            # empty (0-byte) file: Hostinger's FTP drops the connection on it ("read ECONNRESET")
+            public/favicon.ico
 
       - name: Next step
         if: success() && !inputs.dry_run

@@ -2,13 +2,13 @@
 /* ---------------------------------------------------------------------
    BLOG helpers (posts list, categories, post cards)
    --------------------------------------------------------------------- */
-/** Address of the blog list page (the page with the "Blog list" design, e.g. blogs.php). */
+/** Address of the blog list page (the page with the "Blog list" design, e.g. blogs). */
 function hc_blog_slug()
 {
     static $slug = null;
     if ($slug === null) {
         $slug = (string)\App\Models\Page::query()->where('template', 'blog')->where('type', 'page')
-            ->orderByDesc('is_published')->orderByRaw("slug = 'blogs.php' desc")->orderBy('id')->value('slug') ?: 'blogs.php';
+            ->orderByDesc('is_published')->orderByRaw("slug in ('blogs', 'blogs.php') desc")->orderBy('id')->value('slug') ?: 'blogs';
     }
     return $slug;
 }

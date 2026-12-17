@@ -118,8 +118,8 @@ NAYA PAGE KAISE BANAYEIN (jaise "Dehradun to Nainital Taxi")
 BLOG POST KAISE LIKHEIN
 ---------------------------------------------------------------------
   Website → Blog Posts → 2 sample posts pehle se bane hain:
-    /dehradun-to-mussoorie-taxi-guide.php
-    /char-dham-yatra-taxi-from-dehradun.php
+    /dehradun-to-mussoorie-taxi-guide
+    /char-dham-yatra-taxi-from-dehradun
   Naya post: kisi sample post par "Copy" dabayein (format wahi rahega)
   ya "New post" banayein, phir:
     • Title + URL (jaise kedarnath-taxi-from-dehradun)
@@ -128,7 +128,7 @@ BLOG POST KAISE LIKHEIN
                 FAQ (sawal-jawab, Google FAQ schema apne aap)
                 Cab Cards (post ke neeche booking cards)
     • SEO tab: focus keyword, title, description → score 80+
-  Save → post /blogs.php par sabse upar dikhega.
+  Save → post /blogs par sabse upar dikhega.
   Sample posts na chahiye to unhe Draft ya delete kar dein.
 
 

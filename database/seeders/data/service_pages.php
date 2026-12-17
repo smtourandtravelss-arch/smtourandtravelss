@@ -68,7 +68,7 @@ $page = fn (string $slug, string $title, string $seoTitle, string $seoDesc, stri
 return [
 
     /* ------------------------------------------------------------ DEHRADUN AIRPORT TAXI */
-    $page('dehradun-airport-taxi.php', 'Dehradun Airport Taxi',
+    $page('dehradun-airport-taxi', 'Dehradun Airport Taxi',
         'Dehradun Airport Taxi – Jolly Grant Airport Pickup & Drop | {business}',
         'Book a Dehradun Airport taxi for pickup and drop at Jolly Grant Airport – to Dehradun, Rishikesh, Haridwar and Mussoorie. Clean cars, on-time drivers. Call {phone}.',
         'Dehradun airport taxi', [
@@ -104,7 +104,7 @@ return [
         ]),
 
     /* ------------------------------------------------------------ DEHRADUN TO MUSSOORIE TAXI */
-    $page('dehradun-to-mussoorie-taxi.php', 'Dehradun to Mussoorie Taxi',
+    $page('dehradun-to-mussoorie-taxi', 'Dehradun to Mussoorie Taxi',
         'Dehradun to Mussoorie Taxi – One Way & Round Trip | {business}',
         'Book a Dehradun to Mussoorie taxi – one way drop, same-day round trip or sightseeing tour with Kempty Falls and Mall Road. Experienced hill drivers. Call {phone}.',
         'Dehradun to Mussoorie taxi', [
@@ -136,11 +136,11 @@ return [
                 ['question' => 'Can the taxi take us to Kempty Falls?', 'answer' => 'Yes. Book a round trip or sightseeing tour and add Kempty Falls, Mall Road, Gun Hill or Dhanaulti.'],
                 ['question' => 'Do you provide a one way drop to Mussoorie?', 'answer' => 'Yes. We drop you at your hotel in Mussoorie and you can book the return separately.'],
             ]),
-            $guide('Dehradun to Mussoorie Taxi: Complete Travel Guide', '/dehradun-to-mussoorie-taxi-guide.php'),
+            $guide('Dehradun to Mussoorie Taxi: Complete Travel Guide', '/dehradun-to-mussoorie-taxi-guide'),
         ]),
 
     /* ------------------------------------------------------------ DEHRADUN TO RISHIKESH & HARIDWAR */
-    $page('dehradun-to-rishikesh-haridwar-taxi.php', 'Rishikesh & Haridwar Taxi',
+    $page('dehradun-to-rishikesh-haridwar-taxi', 'Rishikesh & Haridwar Taxi',
         'Dehradun to Rishikesh & Haridwar Taxi – One Way & Round Trip | {business}',
         'Book a taxi from Dehradun to Rishikesh and Haridwar – Ganga Aarti, temples, rafting and ashram visits. One way or round trip. Fare on WhatsApp. Call {phone}.',
         'Dehradun to Haridwar taxi', [
@@ -175,7 +175,7 @@ return [
         ]),
 
     /* ------------------------------------------------------------ CHAR DHAM YATRA TAXI */
-    $page('char-dham-yatra-taxi.php', 'Char Dham Yatra Taxi',
+    $page('char-dham-yatra-taxi', 'Char Dham Yatra Taxi',
         'Char Dham Yatra Taxi from Dehradun – Kedarnath, Badrinath & Do Dham | {business}',
         'Book a Char Dham Yatra taxi from Dehradun: Yamunotri, Gangotri, Kedarnath, Badrinath, Do Dham and Chopta. Experienced hill drivers, Innova & Tempo Traveller. Call {phone}.',
         'Char Dham Yatra taxi', [
@@ -211,11 +211,11 @@ return [
                 ['question' => 'Does the taxi go up to Kedarnath temple?', 'answer' => 'Vehicles go up to Sonprayag / Gaurikund. From there the temple is a trek of about 16–18 km, or you can take a pony, palki or helicopter.'],
                 ['question' => 'Which car is best for the yatra?', 'answer' => 'Toyota Innova is the most comfortable for families on long hill days. For 8 or more people, choose a Tempo Traveller.'],
             ]),
-            $guide('Char Dham Yatra by Taxi from Dehradun', '/char-dham-yatra-taxi-from-dehradun.php'),
+            $guide('Char Dham Yatra by Taxi from Dehradun', '/char-dham-yatra-taxi-from-dehradun'),
         ]),
 
     /* ------------------------------------------------------------ OUTSTATION TAXI */
-    $page('outstation-taxi-dehradun.php', 'Outstation Taxi',
+    $page('outstation-taxi-dehradun', 'Outstation Taxi',
         'Outstation Taxi from Dehradun – One Way & Round Trip | {business}',
         'Book an outstation taxi from Dehradun to Nainital, Jim Corbett, Delhi, Chandigarh, Shimla and all of Uttarakhand. One way and round trip. Call {phone}.',
         'outstation taxi from Dehradun', [
@@ -251,7 +251,7 @@ return [
         ]),
 
     /* ------------------------------------------------------------ LOCAL TAXI IN DEHRADUN */
-    $page('local-taxi-dehradun.php', 'Local Taxi in Dehradun',
+    $page('local-taxi-dehradun', 'Local Taxi in Dehradun',
         'Local Taxi in Dehradun – Hourly Cab Hire & Sightseeing | {business}',
         'Hire a local taxi in Dehradun by the hour – city rides, shopping, meetings and Dehradun sightseeing (Robber’s Cave, Sahastradhara, FRI). Call {phone}.',
         'local taxi in Dehradun', [
