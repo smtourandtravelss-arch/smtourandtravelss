@@ -25,6 +25,23 @@
     push(t + '_click', { link_url: a.href || '', page_path: location.pathname });
   });
 
+  /* ---------------- lead source (Google Ads / Meta / Direct …) ----------------
+     Remembers the address the visitor arrived on and the website that sent them, for 30 days, so the
+     enquiry keeps its source on other pages too. A later direct visit does not replace an ad click. */
+  var LEAD = (function () {
+    var KEY = 'lead_source', DAYS = 30, saved = null;
+    var ref = document.referrer || '';
+    try { if (ref && new URL(ref).hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '')) ref = ''; } catch (e) { ref = ''; }
+    var tagged = /[?&](gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid|msclkid|utm_source)=[^&]/.test(location.search);
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (saved && !(Date.now() - saved.t < DAYS * 864e5)) saved = null;
+    if (tagged || ref || !saved) {
+      saved = { u: location.href.split('#')[0].slice(0, 1000), r: ref.slice(0, 500), t: Date.now() };
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    }
+    return saved;
+  })();
+
   /* ---------------- validation rules ---------------- */
   function cleanMobile(v) {
     v = String(v || '').replace(/\D/g, '');
@@ -141,6 +158,7 @@
       btn.disabled = true; btn.textContent = btn.getAttribute('data-sending') || SENDING;
       var fd = new FormData(form);
       fd.append('ajax', '1');
+      fd.append('lead_landing', LEAD.u); fd.append('lead_referrer', LEAD.r);
       function fail(text) {
         btn.disabled = false; btn.innerHTML = old;
         if (msg) { msg.textContent = text; msg.className = 'form-msg show bad'; }

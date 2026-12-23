@@ -78,3 +78,124 @@ body.fi-body,.fi-layout{background:var(--hc-bg)}
   .fi-sidebar-header{display:flex!important;align-items:center}
   .fi-topbar .fi-logo,.fi-topbar [class*="logo"],.fi-topbar a[href$="/admin"]{display:none!important}
 }
+
+/* ---------- dashboard number cards: only the cards have a box, not the group around them ---------- */
+.fi-wi-stats-overview .fi-section:not(.fi-wi-stats-overview-stat){background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* ---------- compact dashboard: slim date filter, label + number on one line ---------- */
+.fi-page:has(.hc-dash-filter) .fi-page-header-main-ctn{padding-block:16px;row-gap:12px}
+.fi-page:has(.hc-dash-filter) .fi-page-content,.fi-page:has(.hc-dash-filter) .fi-page-content .fi-sc{row-gap:12px}
+.hc-dash-filter .fi-section-content{padding:9px 12px!important}
+.hc-dash-filter .fi-fo-toggle-buttons{gap:6px!important}
+.hc-dash-filter .fi-btn{padding:5px 11px!important;font-size:.82rem!important;min-height:0!important}
+.fi-wi-stats-overview .fi-section-header{padding-bottom:0}
+.fi-wi-stats-overview .fi-section,.fi-wi-stats-overview .fi-section-content{row-gap:8px;gap:10px}
+.fi-wi-stats-overview-stat{padding:11px 14px!important;border-radius:12px!important}
+.fi-wi-stats-overview-stat-content{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px!important}
+.fi-wi-stats-overview-stat-label-ctn{min-width:0}
+.fi-wi-stats-overview-stat-value{font-size:1.3rem!important;line-height:1.2!important}
+.fi-wi-stats-overview-stat-description{grid-column:1/-1;font-size:.76rem!important;line-height:1.25!important}
+@media (max-width:640px){.fi-wi-stats-overview-stat{padding:10px 11px!important}.fi-wi-stats-overview-stat-label{font-size:.78rem!important}.fi-wi-stats-overview-stat-label-ctn .fi-icon{display:none}}
+
+/* ---------- compact enquiries list: title + export, then tabs + search + filter on one line ---------- */
+.fi-resource-leads.fi-resource-list-records-page .fi-page-header-main-ctn{padding-block:16px;row-gap:12px}
+.fi-resource-leads.fi-resource-list-records-page .fi-page-content{row-gap:0}
+.fi-resource-leads .fi-ta-header-toolbar{padding:8px 12px!important;gap:8px 12px;flex-wrap:wrap}
+.fi-tabs.hc-lead-tabs{margin:0!important;padding:0!important;gap:2px;border:0!important;box-shadow:none!important;background:transparent!important;max-width:100%;overflow-x:auto}
+.hc-lead-tabs .fi-tabs-item{padding:6px 10px!important}
+.hc-lead-tabs .fi-tabs-item.fi-active{background:rgba(59,110,245,.1)!important}
+.fi-resource-leads.fi-resource-list-records-page .fi-ta-cell .fi-ta-col>*{padding-block:9px}
+.fi-resource-leads.fi-resource-list-records-page .fi-ta-cell .fi-ta-col>*,.fi-resource-leads.fi-resource-list-records-page .fi-ta-header-cell{padding-inline:8px!important}
+.fi-resource-leads .fi-ta-cell-item{min-width:118px}
+.fi-resource-leads .fi-ta-cell-route{min-width:112px}
+.fi-resource-leads .fi-ta-cell-status .fi-ta-select,.fi-resource-leads .fi-ta-cell-status .fi-input-wrp{min-width:0!important;width:126px}
+.fi-resource-leads .fi-ta-cell-status select{padding-inline-start:10px;font-size:.83rem}
+.fi-resource-leads .fi-ta-cell .fi-ta-actions{gap:10px;padding-inline:6px 10px!important}
+.fi-resource-leads.fi-resource-list-records-page .fi-ta-selection-cell{width:40px;padding-inline:8px!important}
+.fi-resource-leads.fi-resource-list-records-page .fi-ta-cell,.fi-resource-leads .fi-ta-cell .fi-ta-text{font-size:.83rem}
+.hc-lead-tabs{scrollbar-width:none}
+.fi-resource-leads .fi-ta-cell:has(>.fi-ta-actions){padding-inline:4px!important}
+.fi-resource-leads .fi-ta-cell>.fi-ta-actions{gap:8px;padding-inline:0!important}
+.fi-resource-leads .fi-ta-cell>.fi-ta-actions .fi-icon-btn{margin:0!important;width:26px;height:26px}
+.fi-resource-leads .fi-ta-cell-status{padding-inline-end:10px}
+.fi-resource-leads.fi-resource-list-records-page .fi-ta-cell .fi-ta-col>*,.fi-resource-leads.fi-resource-list-records-page .fi-ta-header-cell{padding-inline:6px!important}
+.fi-resource-leads .fi-ta-cell-item{min-width:112px}
+
+/* ---------- full-height left menu: starts at the very top (beside the top bar) and fits without scrolling ---------- */
+@media (min-width:1024px){
+  .fi-sidebar.fi-main-sidebar{margin-top:-4rem;z-index:31;height:100vh;height:100dvh}
+  .fi-sidebar-header{min-height:4rem!important}
+  .fi-sidebar-nav{padding:12px 12px 10px!important}
+  /* room around each item grows with the screen height: tight on a small laptop, comfortable on a normal one */
+  .fi-sidebar-item>a,.fi-sidebar-item-btn{padding-block:clamp(5px,calc((100dvh - 480px) / 26),11px)!important}
+  .fi-sidebar-nav ul{gap:1px!important}
+  .fi-sidebar-group{margin-top:clamp(2px,calc((100dvh - 600px) / 14),12px)}
+  .fi-sidebar-group-btn{padding-block:clamp(3px,calc((100dvh - 600px) / 24),7px)!important}
+  .fi-sidebar-item .fi-sidebar-item-label{font-size:.9rem!important}
+}
+.fi-resource-leads .fi-ta-cell-when .fi-ta-text,.fi-resource-leads .fi-ta-cell-when .fi-ta-text *{white-space:normal!important}
+.fi-resource-leads .fi-ta-cell-when{width:78px}
+.fi-resource-leads .fi-ta-cell>.fi-ta-actions{gap:5px}
+
+/* ---------- enquiries list: date buttons beside the title ---------- */
+.hc-lead-dates{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.hc-lead-dates button{padding:5px 11px;border:1px solid rgba(15,23,42,.12);border-radius:9px;background:#fff;color:#0f172a;font-size:.82rem;font-weight:700;line-height:1.35;white-space:nowrap;cursor:pointer}
+.hc-lead-dates button:hover{background:#eef3ff}
+.hc-lead-dates button[aria-pressed=true]{background:#82aaff;border-color:#82aaff}
+.hc-lead-range{display:flex;flex-wrap:wrap;gap:6px 10px}
+.hc-lead-range label{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:#475569}
+.hc-lead-range input{padding:3px 8px;border:1px solid rgba(15,23,42,.18);border-radius:9px;background:#fff;color:#0f172a;font-size:.82rem}
+.fi-resource-leads.fi-resource-list-records-page .fi-header-actions-ctn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+
+/* ---------- enquiries list fits the screen: only the rows scroll, headings stay in view ---------- */
+@media (min-width:1024px){
+  .fi-resource-leads.fi-resource-list-records-page .fi-header{flex-flow:row nowrap!important;align-items:center}
+  .fi-resource-leads.fi-resource-list-records-page .fi-header-actions-ctn{flex:1;margin:0;justify-content:space-between}
+  .fi-resource-leads.fi-resource-list-records-page .fi-ta-main{display:flex;flex-direction:column;max-height:max(300px,calc(100dvh - 158px))}
+  .fi-resource-leads.fi-resource-list-records-page .fi-ta-main>*{flex:none}
+  .fi-resource-leads.fi-resource-list-records-page .fi-ta-main>.fi-ta-content-ctn{flex:0 1 auto;min-height:0;overflow:auto}
+  .fi-resource-leads.fi-resource-list-records-page .fi-ta-table thead th{position:sticky;top:0;z-index:5;background:#edf2fb!important;box-shadow:inset 0 -1px 0 #dbe3f1}
+}
+.fi-resource-leads.fi-resource-list-records-page .fi-header-actions-ctn>.fi-ac{margin-left:auto}
+@media (min-width:1024px){
+  .fi-resource-leads.fi-resource-list-records-page .fi-ta-cell .fi-ta-col>*{padding-block:4px!important}
+  .fi-resource-leads .fi-ta-cell .fi-ta-text,.fi-resource-leads .fi-ta-cell .fi-ta-text *{line-height:1.35!important}
+  .fi-resource-leads .fi-ta-cell-status .fi-input-wrp select{padding-block:4px}
+  .fi-resource-leads.fi-resource-list-records-page .fi-ta-header-cell{padding-block:8px!important}
+}
+/* small laptops: tighter columns, no email tick (it is on the enquiry's own page) */
+@media (min-width:1024px) and (max-width:1500px){
+  .fi-resource-leads .fi-ta-cell-mail-sent,.fi-resource-leads .fi-ta-header-cell-mail-sent{display:none}
+  .fi-resource-leads.fi-resource-list-records-page .fi-ta-cell .fi-ta-col>*,.fi-resource-leads.fi-resource-list-records-page .fi-ta-header-cell{padding-inline:4px!important}
+  .fi-resource-leads.fi-resource-list-records-page .fi-ta-cell,.fi-resource-leads .fi-ta-cell .fi-ta-text{font-size:.78rem}
+  .fi-resource-leads .fi-ta-cell-item{min-width:84px}
+  .fi-resource-leads .fi-ta-cell-route{min-width:90px}
+  .fi-resource-leads .fi-ta-cell-status .fi-ta-select,.fi-resource-leads .fi-ta-cell-status .fi-input-wrp{width:106px}
+  .fi-resource-leads .fi-ta-cell-name .fi-ta-text,.fi-resource-leads .fi-ta-cell-name .fi-ta-text *{white-space:normal!important}
+  .fi-resource-leads .fi-ta-cell>.fi-ta-actions{gap:1px}
+  .hc-lead-dates{gap:4px}.hc-lead-dates button{padding:4px 8px;font-size:.78rem}
+}
+.fi-resource-leads .fi-ta-cell-when{min-width:78px}
+@media (min-width:1024px){
+  .fi-resource-leads.fi-resource-list-records-page .fi-header-actions-ctn{flex:1 1 0!important;min-width:0}
+  .fi-resource-leads.fi-resource-list-records-page .fi-header-actions-ctn>.fi-ac{margin-inline-start:auto!important;flex:none;width:auto}
+}
+/* Custom dates on a laptop: From / To go on a second line, the list gives up that much height */
+@media (min-width:1024px) and (max-width:1589px){
+  .fi-resource-leads.fi-resource-list-records-page .hc-lead-dates{flex:1 1 0;min-width:0}
+  .fi-resource-leads.fi-resource-list-records-page .hc-lead-range{flex-basis:100%;flex-wrap:nowrap}
+  .fi-resource-leads.fi-resource-list-records-page:has(.hc-lead-range) .fi-ta-main{max-height:max(300px,calc(100dvh - 194px))}
+}
+
+/* ---------- enquiries list: Source and Trip dropdowns beside the tabs ---------- */
+.hc-lead-selects{display:flex;gap:8px}
+.hc-lead-selects select{appearance:none;padding:6px 28px 6px 11px;border:1px solid rgba(15,23,42,.14);border-radius:9px;color:#0f172a;font-size:.82rem;font-weight:700;line-height:1.35;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/14px}
+.hc-lead-selects select.on{background-color:#dbe6ff;border-color:#82aaff}
+@media (min-width:1300px) and (max-width:1500px){
+  .fi-resource-leads .fi-ta-header-toolbar{flex-wrap:nowrap;column-gap:8px}
+  .hc-lead-tabs{flex:0 1 auto;min-width:0}
+  .hc-lead-tabs .fi-tabs-item{padding:6px 7px!important;font-size:.8rem}
+  .hc-lead-selects{flex:none;gap:6px}
+  .hc-lead-selects select{font-size:.78rem;padding-left:9px;padding-right:24px;max-width:128px}
+  .fi-resource-leads .fi-ta-header-toolbar .fi-ta-search-field{width:150px}
+}

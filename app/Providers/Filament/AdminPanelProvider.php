@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Dashboard;
 use App\Models\Setting;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -9,13 +10,11 @@ use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
 use Filament\Navigation\NavigationItem;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -58,7 +57,6 @@ class AdminPanelProvider extends PanelProvider
             )
             ->navigationGroups([
                 NavigationGroup::make('Website'),
-                NavigationGroup::make('Enquiries'),
                 NavigationGroup::make('Settings'),
             ])
             ->navigationItems([
@@ -73,12 +71,19 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-            ])
             ->renderHook(
                 \Filament\View\PanelsRenderHook::BODY_END,
                 fn () => request()->is('admin/pages*') ? view('filament.block-hover') : '',
+            )
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::PAGE_HEADER_ACTIONS_BEFORE,
+                fn () => view('filament.lead-dates'),
+                scopes: \App\Filament\Resources\Leads\Pages\ListLeads::class,
+            )
+            ->renderHook(
+                \Filament\Tables\View\TablesRenderHook::TOOLBAR_START,
+                fn () => view('filament.lead-tabs'),
+                scopes: \App\Filament\Resources\Leads\Pages\ListLeads::class,
             )
             ->databaseNotifications(false)
             ->middleware([

@@ -486,7 +486,7 @@ function hc_form_fields()
     foreach (hc_list(s('form_fields', array())) as $f) {
         if (!is_array($f) || empty($f['name'])) { continue; }
         $f['name'] = preg_replace('/[^a-z0-9_]/i', '', $f['name']);
-        if ($f['name'] === '' || in_array($f['name'], array('form_name', 'enquiry_item', 'page_url', 'hc_ts', 'website', 'ajax'), true)) { continue; }
+        if ($f['name'] === '' || in_array($f['name'], array('form_name', 'enquiry_item', 'page_url', 'hc_ts', 'website', 'ajax', 'lead_landing', 'lead_referrer'), true)) { continue; }
         $f['label'] = isset($f['label']) && $f['label'] !== '' ? $f['label'] : ucfirst($f['name']);
         $f['type'] = isset($f['type']) && $f['type'] ? strtolower($f['type']) : 'text';
         $f['required'] = isset($f['required']) && on($f['required']);

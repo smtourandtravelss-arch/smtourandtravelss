@@ -6,6 +6,7 @@ use App\Models\Lead;
 use App\Models\Setting;
 use App\Services\SiteMailer;
 use App\Services\SiteRenderer;
+use App\Support\LeadSource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -151,6 +152,11 @@ class EnquiryController extends Controller
                 $item = ($item !== '' && strcasecmp($item, $car) !== 0 && ! hc_find_card($item)) ? $item.' – '.$car : $car;
             }
         }
+
+        // Where the visitor came from: kept by main.js since the first page; without it, this page's address is all we have
+        $landing = $val('lead_landing', 1000);
+        $from = LeadSource::detect($landing !== '' ? $landing : $pageUrl, $val('lead_referrer', 500), (string) $request->userAgent());
+
         $card = hc_find_card($item);
         $details = $card ? hc_card_details($card) : '';
 
@@ -184,7 +190,12 @@ class EnquiryController extends Controller
             'data' => collect($data)->map(fn ($d) => ['label' => $d['label'], 'value' => $d['value']])->all(),
             'ip' => $ip,
             'status' => 'new',
-        ]);
+        ] + (Lead::hasSource() ? [
+            'source' => $from['source'],
+            'campaign' => $from['campaign'],
+            'landing_url' => $from['landing'],
+            'referrer' => $from['referrer'],
+        ] : [])); // the enquiry is saved even before the database update has been run
 
         /* ---------------- EMAIL ---------------- */
         $rows = [];
@@ -199,6 +210,7 @@ class EnquiryController extends Controller
         if ($details !== '') {
             $rows[] = ['Service Details', $details];
         }
+        $rows[] = ['Source', LeadSource::label($from['source']).($from['campaign'] ? ' – '.$from['campaign'] : '')];
         $rows[] = ['Form', $formName];
         $rows[] = ['Page', $pageUrl];
         $rows[] = ['Date & Time', $when.' (IST)'];
